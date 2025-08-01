@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet" />
+  <title>Document</title>
+  <style>
+/* Estilo para la pantalla de carga */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* Añadido para evitar que el contenido toque los bordes en móviles */
+  box-sizing: border-box;
+  z-index: 9999; /* asegúrate que esté por encima de todo */
+  text-align: center; /* Alinea el texto centrado */
+}
+
+/* Para que el encabezado no sea muy grande en pantallas pequeñas */
+.loading-screen h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* La imagen ajusta su tamaño automáticamente, pero puedes limitar su ancho */
+.loading-screen img {
+  max-width: 80%; /* Hace que la imagen no ocupe más del 80% del ancho del contenedor */
+  height: auto;
+  width: 300px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Media query para pantallas menores a 600px */
+@media (max-width: 600px) {
+  .loading-screen h2 {
+    font-size: 1.5rem; /* Reduce tamaño en móviles */
+  }
+  .loading-screen img {
+    max-width: 70%; /* Ajusta aún más en pantallas pequeñas */
+  }
+}
+
+
+
+
+    body {
+      background: black;
+      margin: 0;
+      font-family: 'Fira Code', monospace;
+    }
+
+    header {
+      position: relative;
+      height: 300px; /* ajusta según tu diseño */
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Estilo para la cara de Anonymous */
+    .anonymous-face {
+      position: relative;
+      z-index: -199;
+      width: 300px; /* ajusta según necesites */
+      height: auto;
+    }
+
+    .falling-numbers {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* para que no bloqueen interacción */
+    }
+
+    .falling-number {
+      position: absolute;
+      top: -50px;
+      font-size: 45px;
+      font-weight: bolder;
+      font-family: 'Fira Code', monospace;
+      /* Verde brillante con un toque oscuro */
+      color: #18c618a5; /* Un verde brillante oscuro */
+      /* Sombra para profundidad */
+      text-shadow: 
+          2px 2px 4px rgba(0, 0, 0, 0.7),
+          0 0 10px rgba(51, 255, 51, 0.6);
+      opacity: 0.9;
+      will-change: top, opacity;
+      animation: fall 2s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(400px);
+        opacity: 0;
+      }
+    }
+
+    /* Sección de la carta */
+    .card-section {
+      opacity: 0; /* inicial oculto */
+      transform: translateX(-100px); /* desde la izquierda */
+      transition: opacity 1s ease, transform 1s ease;
+      max-width: 600px;
+      margin: 50px auto;
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      width: 300px;
+      
+    }
+
+    /* Clase que se añadirá al hacer scroll para activar la animación */
+    .card-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Estilo del botón */
+    .enter-button {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-top: 15px;
+      background-color: #00cc66;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    /* Opcional: cambiar estilo al pasar mouse */
+    .enter-button:hover {
+      background-color: #009955;
+    }
+
+
+
+
+
+
+    
+
+  /* Contenedor principal centrado */
+  .navigation-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+  }
+
+  /* Estilo para el menú con animación de aparecer desde abajo */
+  .menu-box {
+    background: linear-gradient(135deg, #000000, #000000, #000000);    
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+    width: 300px;
+    max-width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Animación para aparecer desde abajo */
+    opacity: 0;
+    transform: translateY(50px);
+    animation: slideIn 1s forwards;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; /* Para que pueda posicionarse sticky en modo móvil */
+  }
+
+  /* Animación keyframes */
+  @keyframes slideIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Efecto hover en el rectángulo */
+  .menu-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(2, 117, 14, 0.8);
+  }
+
+  /* Estilo para los enlaces */
+  .menu-link {
+    display: block;
+    padding: 15px;
+    text-align: center;
+    color: #e0e0e0;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #36970c, #000000, #235605);
+    border: 2px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+  }
+
+  /* Hover en los enlaces */
+  .menu-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #40ff00;
+    transform: scale(1.05);
+  }
+
+  /* Opcional: estilos para un efecto más misterioso */
+  .menu-link:active {
+    transform: scale(0.98);
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Estilo para el menú sticky en scroll */
+  .sticky-menu {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 150px;
+    z-index: 1000;
+    display: none; /* Se mostrará cuando esté sticky */
+    flex-direction: column;
+    background: linear-gradient(135deg, #000000, #000000, #000000);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  /* Mostrar sticky cuando se active */
+  .sticky-active {
+    display: flex;
+    opacity: 1;
+  }
+
+  /* Opcional: estilo del toggle button */
+  #menu-toggle {
+    display: none; /* Oculto en escritorio, se puede agregar en móvil si quieres */
+  }
+
+  /* Estilo para el botón toggle (si quieres agregar uno) */
+  .toggle-btn {
+    display: none; /* Lo activaremos en móvil si quieres */
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background-color: #203a43;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  /* Mostrar botón en móvil */
+  @media (max-width: 600px) {
+    .toggle-btn {
+      display: block;
+    }
+  }
+  </style>
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+        <h2>PREPARADO PARA HACER DINERO <br><br> BE READY TO MAKE MONEY</h2>
+        <img id="loadingImage" src="/logo.png" alt="Cargando..." />
+    </div>
+
+<header>
+  <div class="falling-numbers"></div>
+  <!-- Aquí tu imagen de anonymous -->
+  <img src="/header2.png" alt="Anonymous" class="anonymous-face" />
+</header>
+
+
+
+<!-- MENÚ DE OPCIONES -->
+<!-- Botón toggle para móvil -->
+<button class="toggle-btn" id="toggleBtn">Menú</button>
+
+<!-- Menú sticky en esquina superior derecha -->
+<div class="sticky-menu" id="stickyMenu">
+  <a href="#inicio" class="menu-link">Inicio</a>
+  <a href="#jugadores-top" class="menu-link">Jugadores Top</a>
+  <a href="#enviar-mensaje" class="menu-link">Enviar un mensaje</a>
+  <a href="#soporte" class="menu-link">Soporte</a>
+</div>
+
+<!-- Menú original centrado -->
+<div class="navigation-container">
+  <div class="menu-box" id="menuBox">
+    <a href="#inicio" class="menu-link">Inicio</a>
+    <a href="#jugadores-top" class="menu-link">Jugadores Top</a>
+    <a href="#enviar-mensaje" class="menu-link">Enviar un mensaje</a>
+    <a href="#soporte" class="menu-link">Soporte</a>
+  </div>
+</div>
+<!-- FIN DE MENÚ DE OPCIONES -->
+
+
+
+
+
+<!-- Nueva sección de la carta -->
+<div id="cardSection" class="card-section">
+  <h2>Sorteo #1 - Cash es king</h2>
+  <p>🏆Ganador del sorteo: $4.000 USD 💸💎💵<br>
+<br>
+🥇Jugador top: $1.000 USD💸💎💵<br>
+<br>
+🥈5 tickets premiados: $300 USD💸💎💵</p>
+  <a href="#" class="enter-button">Ingresar a la carta</a>
+</div>
+
+<script>
+// Configuración del loading
+const loadingImageSrc = '/logo.png'; // Cambia esto por la ruta de tu imagen
+const loadingDuration = 4400; // duración en milisegundos (ejemplo: 3000ms = 3 segundos)
+
+// Asigna la imagen en el elemento
+const loadingImage = document.getElementById('loadingImage');
+loadingImage.src = loadingImageSrc;
+
+// Mostrar y ocultar la pantalla de carga
+window.addEventListener('load', () => {
+  const loadingScreen = document.getElementById('loading');
+
+  // La pantalla de carga ya está visible por defecto, la ocultamos después del tiempo
+  setTimeout(() => {
+    loadingScreen.style.display = 'none';
+  }, loadingDuration);
+});
+
+
+
+
+
+  // Función para crear números flotantes
+  function createFallingNumber() {
+    const container = document.querySelector('.falling-numbers');
+    const number = document.createElement('div');
+
+    const num = Math.random() < 0.5 ? 0 : 1;
+    number.textContent = num;
+    number.className = 'falling-number';
+
+    const header = document.querySelector('header');
+    const headerWidth = header.offsetWidth;
+    const margin = 20;
+    const zoneWidth = (headerWidth - 2 * margin) / 2;
+
+    const side = Math.random() < 0.5 ? 'left' : 'right';
+
+    let posX;
+    if (side === 'left') {
+      posX = Math.random() * zoneWidth + margin;
+    } else {
+      posX = Math.random() * zoneWidth + margin + zoneWidth;
+    }
+
+    number.style.left = `${posX}px`;
+    number.style.top = `-50px`;
+    container.appendChild(number);
+
+    number.addEventListener('animationend', () => {
+      if (container.contains(number)) {
+        container.removeChild(number);
+      }
+    });
+  }
+
+  setInterval(createFallingNumber, 235);
+
+  // Detectar cuando la sección entra en vista
+  window.addEventListener('scroll', () => {
+    const section = document.getElementById('cardSection');
+    const rect = section.getBoundingClientRect();
+    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+    if (rect.top <= windowHeight - 50) {
+      // Añadir la clase para activar la animación solo una vez
+      section.classList.add('card-visible');
+    }
+  });
+
+
+
+
+
+
+  // Obtener elementos
+  const menuBox = document.getElementById('menuBox');
+  const stickyMenu = document.getElementById('stickyMenu');
+  const toggleBtn = document.getElementById('toggleBtn');
+
+  // Función para gestionar sticky
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY || window.pageYOffset;
+    const triggerPoint = 200; // Puedes ajustar este valor
+
+    if (scrollY > triggerPoint) {
+      stickyMenu.classList.add('sticky-active');
+    } else {
+      stickyMenu.classList.remove('sticky-active');
+    }
+  });
+
+  // Función para toggle en móvil
+  toggleBtn.addEventListener('click', () => {
+    if (stickyMenu.style.display === 'flex') {
+      stickyMenu.style.display = 'none';
+    } else {
+      stickyMenu.style.display = 'flex';
+    }
+  });
+
+  // Opcional: cerrar el menú si clickeas en alguna opción en móvil
+  document.querySelectorAll('.sticky-menu .menu-link').forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 600) {
+        stickyMenu.style.display = 'none';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
